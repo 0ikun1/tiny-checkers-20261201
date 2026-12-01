@@ -11,8 +11,7 @@ def T(k):
  return tuple(o)
 S=T(1);J=T(2)
 F=tuple((q%4)*2+q//4%2 for q in range(32))
-A=(6,1,3,6,10,15,22,0)
-P=tuple(A[q//4]+(3 if 2<=q//4<=5 and 2<=F[q]<=5 else 0) for q in range(32))
+P=(-1,8,4,8,0,0,0,-1,1,5,5,2,4,7,7,3,6,10,10,7,11,14,14,10,15,16,16,16,0,0,0,-1)
 G=tuple(3*(min(F[q],7-F[q])+min(q//4,7-q//4))-6 for q in range(32))
 TT={};H=[0]*2048;NN=0;LM=0;AB=0
 def j(a,b,k,f,l,o,e,p,c,O):
@@ -49,9 +48,9 @@ def v(B,W,K,s):
   b=X
   while b:
    x=b&-b;q=x.bit_length()-1;b^=x;n+=1
-   if K>>q&1:m+=g2*75;t+=g2*(175+G[q if g2>0 else 31-q])
+   if K>>q&1:m+=g2*130;t+=g2*(130+G[q if g2>0 else 31-q])
    else:m+=g2*100;t+=g2*(100+P[q if g2>0 else 31-q])
- t+=m+m*(24-n)//96
+ t+=m*(24-n)//96
  return t if s==0 else -t
 def u(B,W,K,s,f,t,k,c):
  if s==0:B=B^1<<f|1<<t;W&=~k
