@@ -1,5 +1,5 @@
 import json,os,sys,urllib.request as r,urllib.error as E
-V=100000;N=12000;X=16
+V=100000;N=20000;X=16
 D=((1,-1),(1,1),(-1,-1),(-1,1))
 def T(k):
  o=[]
@@ -127,7 +127,7 @@ def ch(o,L,t):
   elif y=='B':B|=1<<x;K|=1<<x
   elif y=='w':W|=1<<x
   elif y=='W':W|=1<<x;K|=1<<x
- s=0 if i=='b' else 1;q=int(q);n=3000 if t<=700 else 8000 if t<=1100 else N
+ s=0 if i=='b' else 1;q=int(q);n=5000 if t<=700 else 14000 if t<=1100 else N
  m=Q(B,W,K,s,q,n)
  return em(m,L) if m else L[0]
 def em(m,L):
