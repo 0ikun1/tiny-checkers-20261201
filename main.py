@@ -148,7 +148,7 @@ def pt(p,b):
  except E.HTTPError as e:sys.exit(f"{p} {e.code}")
 if __name__=="__main__":
  while True:
-  g=pt("/game",{})
-  if g["status"]=="done":break
-  while g["status"]=="your_move":
-   g=pt("/move",{"game":g["game"],"move":ch(g["position"],g["legal_moves"],g["opponent_rating"])})
+  R=pt("/game",{})
+  if R["status"]=="done":break
+  while R["status"]=="your_move":
+   R=pt("/move",{"game":R["game"],"move":ch(R["position"],R["legal_moves"],R["opponent_rating"])})
